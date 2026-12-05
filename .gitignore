@@ -1,0 +1,10 @@
+# Uploaded activity photos (keep directory structure and .htaccess)
+uploads/*
+!uploads/.gitkeep
+!uploads/.htaccess
+
+# Environment & OS files
+.DS_Store
+Thumbs.db
+*.log
+node_modules/

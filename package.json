@@ -1,0 +1,10 @@
+{
+  "name": "ecolife",
+  "version": "1.0.0",
+  "description": "EcoLife campus sustainability platform with Landing Page, Welcome Page, Auth, and Eco Dashboard.",
+  "private": true,
+  "scripts": {
+    "start": "powershell -ExecutionPolicy Bypass -File ./start.ps1",
+    "check": "node --check script.js && C:\\xampp\\php\\php.exe -l backend/auth.php && C:\\xampp\\php\\php.exe -l backend/database.php && C:\\xampp\\php\\php.exe -l backend/db.php && C:\\xampp\\php\\php.exe -l backend/submit_activity.php"
+  }
+}

@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoLife | Small Actions, Big Impact</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+    <a class="site-brand" href="#" onclick="showLanding(); return false;">
+        <span class="site-logo">🌍</span>
+        <span>EcoLife<small>SMALL ACTIONS. BIG IMPACT.</small></span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary navigation">
+        <button type="button" class="site-nav-link active" id="navLandingBtn" onclick="showLanding()">Home</button>
+        <button type="button" class="site-nav-link" id="navWelcomeBtn" onclick="showWelcome()">Welcome</button>
+        <button type="button" class="site-nav-link" onclick="goToLandingSection('landingCategoriesSection')">Categories</button>
+        <button type="button" class="site-nav-link" onclick="goToLandingSection('howItWorks')">How It Works</button>
+    </nav>
+
+    <div class="site-actions" id="headerGuestActions">
+        <button type="button" class="outline-btn" onclick="showAuth('login')">Sign In</button>
+        <button type="button" class="primary-btn" onclick="showAuth('signup')">Get Started</button>
+    </div>
+
+    <div class="site-actions hidden" id="headerUserActions">
+        <button type="button" class="outline-btn" onclick="showWelcome()">Welcome Page</button>
+        <button type="button" class="primary-btn" onclick="showDashboard('dashboard')">Dashboard →</button>
+    </div>
+</header>
+
+<!-- LANDING PAGE (FRONT PAGE WITH SIGN IN OPTIONS) -->
+<main id="landingView">
+    <section class="landing-hero">
+        <div class="landing-hero-copy">
+            <span class="landing-eyebrow">A GREENER TOMORROW STARTS WITH YOU</span>
+            <h1>Small Actions.<br><span>Big Impact.</span></h1>
+            <p>Turn everyday sustainable choices into meaningful achievements. Complete eco-friendly activities, collect Eco Points, unlock rewards, and inspire your campus community.</p>
+
+            <div class="hero-cta-row">
+                <button type="button" class="gold-btn" onclick="showWelcome()">Explore Welcome Page →</button>
+                <button type="button" class="hero-outline-btn" onclick="goToLandingSection('howItWorks')">Discover how it works</button>
+            </div>
+
+            <div class="hero-metrics">
+                <div><strong>8</strong><span>Eco Categories</span></div>
+                <div><strong>5 ★</strong><span>Level Rewards</span></div>
+                <div><strong>10</strong><span>Campus Challenges</span></div>
+            </div>
+        </div>
+
+        <!-- FRONT-PAGE SIGN IN & SIGN UP CARD -->
+        <div class="front-auth-card" id="frontAuthCard">
+            <div class="auth-tabs" role="tablist" aria-label="Account access options">
+                <button type="button" class="auth-tab active" id="tabLogin" role="tab" aria-selected="true" onclick="switchAuthTab('login')">Sign In</button>
+                <button type="button" class="auth-tab" id="tabSignup" role="tab" aria-selected="false" onclick="switchAuthTab('signup')">Create Account</button>
+            </div>
+
+            <form id="loginForm">
+                <div class="front-auth-head">
+                    <h2>Sign in to EcoLife</h2>
+                    <p class="auth-description">Access your personalized welcome page &amp; eco dashboard.</p>
+                </div>
+
+                <label for="loginEmail">Email address</label>
+                <input id="loginEmail" type="email" autocomplete="email" required placeholder="you@example.com">
+
+                <label for="loginPassword">Password</label>
+                <div class="password-field">
+                    <input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Enter your password">
+                    <button type="button" class="toggle-pass-btn" onclick="togglePasswordVisibility('loginPassword', this)" aria-label="Show password">Show</button>
+                </div>
+
+                <button class="primary-btn auth-submit" type="submit">Sign In to EcoLife →</button>
+
+                <div class="auth-divider"><span>or choose a quick sign-in option</span></div>
+
+                <div class="quick-signin-grid">
+                    <button type="button" class="quick-option-btn demo" onclick="quickDemoSignIn()">
+                        <span>🎓</span>
+                        <div>
+                            <strong>Student Demo</strong>
+                            <small>Instant preview</small>
+                        </div>
+                    </button>
+                    <button type="button" class="quick-option-btn guest" onclick="guestSignIn()">
+                        <span>👤</span>
+                        <div>
+                            <strong>Guest Access</strong>
+                            <small>Start fresh now</small>
+                        </div>
+                    </button>
+                </div>
+
+                <p class="auth-switch">New to EcoLife? <button type="button" class="text-link" onclick="switchAuthTab('signup')">Create a free account</button></p>
+            </form>
+
+            <form id="signupForm" class="hidden">
+                <div class="front-auth-head">
+                    <h2>Create your account</h2>
+                    <p class="auth-description">Start earning Eco Points for your sustainable actions.</p>
+                </div>
+
+                <label for="regName">Full name</label>
+                <input id="regName" autocomplete="name" required minlength="2" placeholder="Your full name">
+
+                <div class="auth-two-col">
+                    <div>
+                        <label for="regEmail">Email address</label>
+                        <input id="regEmail" type="email" autocomplete="email" required placeholder="you@example.com">
+                    </div>
+                    <div>
+                        <label for="regPhone">Phone number</label>
+                        <input id="regPhone" type="tel" autocomplete="tel" required minlength="3" maxlength="32" placeholder="Phone number">
+                    </div>
+                </div>
+
+                <label for="regCollege">College / Institution</label>
+                <input id="regCollege" required placeholder="Your college name">
+
+                <label for="regPassword">Password</label>
+                <div class="password-field">
+                    <input id="regPassword" type="password" autocomplete="new-password" required minlength="8" placeholder="At least 8 characters">
+                    <button type="button" class="toggle-pass-btn" onclick="togglePasswordVisibility('regPassword', this)" aria-label="Show password">Show</button>
+                </div>
+
+                <button class="primary-btn auth-submit" type="submit">Create Account &amp; Enter →</button>
+                <p class="auth-switch">Already registered? <button type="button" class="text-link" onclick="switchAuthTab('login')">Sign in instead</button></p>
+            </form>
+        </div>
+    </section>
+
+    <section class="landing-highlights">
+        <article><span>🌱</span><strong>Everyday Eco Actions</strong><small>Simple activities that help the planet.</small></article>
+        <article><span>⭐</span><strong>Earn Eco Points</strong><small>Get rewarded for positive habits.</small></article>
+        <article><span>🏅</span><strong>Unlock Rewards</strong><small>Celebrate your sustainability journey.</small></article>
+        <article><span>🤝</span><strong>Youth Challenges</strong><small>Make an impact together as a team.</small></article>
+    </section>
+
+    <section class="landing-section" id="landingCategoriesSection">
+        <h2>Explore Sustainability</h2>
+        <p class="landing-subtitle">Eight ways to make a real difference, one action at a time.</p>
+        <div class="landing-category-grid" id="landingCategories"></div>
+    </section>
+
+    <section class="landing-section how-section" id="howItWorks">
+        <h2>Your actions. Your stars. Your impact.</h2>
+        <p class="landing-subtitle">Getting started with EcoLife is simple.</p>
+        <div class="landing-steps">
+            <article><span>📝</span><h3>1. Sign in on the front page</h3><p>Sign in with your email, create a new account, or try Guest &amp; Student Demo.</p></article>
+            <article><span>👋</span><h3>2. Visit your Welcome Page</h3><p>See your personalized roadmap, daily green pledge, and quick-start actions.</p></article>
+            <article><span>📸</span><h3>3. Log eco activities</h3><p>Choose a category, upload a photo, and collect +20 Eco Points per action.</p></article>
+            <article><span>🎓</span><h3>4. Earn rewards &amp; certificate</h3><p>Level up with stars, finish 10 challenges, and print your champion certificate.</p></article>
+        </div>
+        <div class="landing-cta">
+            <h2>Ready to become an Eco Warrior?</h2>
+            <p class="landing-subtitle">Join young people building a cleaner, greener future.</p>
+            <div class="landing-cta-buttons">
+                <button type="button" class="primary-btn" onclick="showAuth('login')">Sign In Now</button>
+                <button type="button" class="outline-btn" onclick="showAuth('signup')">Create EcoLife Account</button>
+                <button type="button" class="outline-btn" onclick="showWelcome()">Open Welcome Page</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- DEDICATED WELCOME PAGE -->
+<main id="welcomeView" class="welcome-view hidden">
+    <section class="welcome-hero-card">
+        <div class="welcome-hero-text">
+            <span class="landing-eyebrow" id="welcomeEyebrow">WELCOME TO ECOLIFE</span>
+            <h1 id="welcomePageTitle">Welcome to EcoLife 🌍</h1>
+            <p id="welcomePageSubtitle">
+                Your campus sustainability hub where everyday green actions become measurable impact, stars, and real recognition.
+            </p>
+
+            <div class="welcome-status-pills hidden" id="welcomeUserPills">
+                <span class="status-pill" id="welcomeCollegePill">🏫 Your College</span>
+                <span class="status-pill" id="welcomeLevelPill">⭐ Level 1</span>
+                <span class="status-pill" id="welcomePointsPill">🌱 0 Eco Points</span>
+            </div>
+
+            <div class="welcome-actions" id="welcomeGuestActions">
+                <button type="button" class="gold-btn" onclick="showAuth('login')">Sign In to Continue →</button>
+                <button type="button" class="hero-outline-btn" onclick="showAuth('signup')">Create Free Account</button>
+                <button type="button" class="hero-outline-btn" onclick="quickDemoSignIn()">Try Student Demo</button>
+            </div>
+
+            <div class="welcome-actions hidden" id="welcomeMemberActions">
+                <button type="button" class="gold-btn" onclick="showDashboard('dashboard')">Go to My Dashboard →</button>
+                <button type="button" class="hero-outline-btn" onclick="showDashboard('categories')">Log an Eco Activity (+20 pts)</button>
+                <button type="button" class="hero-outline-btn" onclick="showLanding()">← Back to Landing Page</button>
+            </div>
+        </div>
+        <div class="welcome-hero-visual" aria-hidden="true">
+            <div class="welcome-globe">🌿</div>
+            <p id="welcomeVisualCaption">Every small habit helps the Earth thrive</p>
+        </div>
+    </section>
+
+    <section class="welcome-body">
+        <div class="welcome-section-head">
+            <h2 id="welcomeRoadmapTitle">Your EcoLife Roadmap</h2>
+            <p class="landing-subtitle" id="welcomeRoadmapSubtitle">Explore what you can do from your Welcome Page.</p>
+        </div>
+
+        <div class="welcome-roadmap-grid">
+            <article class="welcome-card">
+                <span class="welcome-card-icon">♻️</span>
+                <h3>Log Eco Activities</h3>
+                <p>Pick from 8 sustainability categories, upload a photo of your action, and earn +20 Eco Points.</p>
+                <button type="button" class="outline-btn" onclick="openWelcomeDestination('categories')">Explore Categories →</button>
+            </article>
+
+            <article class="welcome-card">
+                <span class="welcome-card-icon">🏆</span>
+                <h3>Complete 10 Challenges</h3>
+                <p>Progress from Eco Beginner to Eco Champion (+50 Eco Points each) and unlock your printable certificate.</p>
+                <button type="button" class="outline-btn" onclick="openWelcomeDestination('challenges')">View Challenges →</button>
+            </article>
+
+            <article class="welcome-card">
+                <span class="welcome-card-icon">🎁</span>
+                <h3>Collect Stars &amp; Rewards</h3>
+                <p>Every 5 activities earn a new level and unlock eco rewards from Starter Badge to Tote Bag.</p>
+                <button type="button" class="outline-btn" onclick="openWelcomeDestination('rewards')">See My Rewards →</button>
+            </article>
+
+            <article class="welcome-card">
+                <span class="welcome-card-icon">📊</span>
+                <h3>Track Your Dashboard</h3>
+                <p>View your total points, recent eco activities, level progress bar, and student profile anytime.</p>
+                <button type="button" class="outline-btn" onclick="openWelcomeDestination('dashboard')">Open Dashboard →</button>
+            </article>
+        </div>
+
+        <div class="welcome-pledge-panel">
+            <div>
+                <span class="eyebrow">TODAY'S GREEN PLEDGE</span>
+                <h3>One mindful action makes a difference</h3>
+                <p id="dailyEcoTip">Carry a reusable water bottle and switch off unused classroom lights today.</p>
+            </div>
+            <div class="pledge-actions">
+                <button type="button" class="primary-btn" id="pledgeBtn" onclick="takeDailyPledge()">Take Today's Pledge 🌱</button>
+                <button type="button" class="outline-btn hidden" id="welcomeLogoutBtn" onclick="logout()">Sign Out</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- DASHBOARD VIEW -->
+<div class="app hidden" id="dashboardView">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">🌿 Eco Life</div>
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <nav>
+            <button class="nav-link" onclick="showWelcome()">👋 Welcome Page</button>
+            <button class="nav-link active" data-page="dashboard">🏠 Dashboard</button>
+            <button class="nav-link" data-page="categories">♻️ Categories</button>
+            <button class="nav-link" data-page="rewards">🎁 My Rewards</button>
+            <button class="nav-link" data-page="challenges">🏆 Challenges</button>
+            <button class="nav-link" data-page="profile">👤 My Profile</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>🌍 Save Earth, Save Future!</p>
+            <button class="sidebar-secondary-btn" onclick="showLanding()">🌐 Landing Page</button>
+            <button class="logout-btn" onclick="logout()">↪ Logout</button>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <button class="hamburger" onclick="toggleMenu()">☰</button>
+            <div>
+                <h3 id="topName">Welcome, Student!</h3>
+                <small id="topCollege">Your College</small>
+            </div>
+            <div class="top-profile">
+                <span>🌱</span>
+                <div>
+                    <strong id="topLevel">Level 1</strong>
+                    <small id="topPoints">0 Eco Points</small>
+                </div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD PAGE -->
+        <section class="page active" id="dashboard">
+            <div class="welcome-banner">
+                <div>
+                    <span class="eyebrow">YOUR GREEN JOURNEY STARTS HERE</span>
+                    <h1>Hello, <span id="welcomeName">Student</span>! 🌿</h1>
+                    <p>Every small action creates a greener tomorrow.</p>
+                    <button class="primary-btn" onclick="showPage('categories')">
+                        Continue Earning →
+                    </button>
+                </div>
+                <div class="banner-emoji">🌍</div>
+            </div>
+
+            <h2 class="section-heading">Your Eco Overview</h2>
+
+            <div class="stats-grid">
+                <div class="stat-card green">
+                    <span>🌱</span>
+                    <p>Total Eco Points</p>
+                    <h2 id="points">0</h2>
+                </div>
+                <div class="stat-card yellow">
+                    <span>⭐</span>
+                    <p>Current Level</p>
+                    <h2 id="level">1</h2>
+                </div>
+                <div class="stat-card blue">
+                    <span>🌳</span>
+                    <p>Activities Completed</p>
+                    <h2 id="activities">0</h2>
+                </div>
+                <div class="stat-card purple">
+                    <span>🏆</span>
+                    <p>Challenges Completed</p>
+                    <h2 id="completedChallenges">0</h2>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <div class="panel">
+                    <h3>⭐ Level Progress</h3>
+                    <p class="muted">Complete 5 activities to reach the next level.</p>
+                    <div class="stars" id="stars">☆☆☆☆☆</div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="starProgress"></div>
+                    </div>
+                    <p id="starText">0 / 5 Stars Completed</p>
+                </div>
+
+                <div class="panel">
+                    <h3>🎁 Next Reward</h3>
+                    <div class="reward-preview">🏅</div>
+                    <h4 id="nextReward">Eco Starter Badge</h4>
+                    <p class="muted">Complete Level 1 to unlock your reward.</p>
+                    <button class="outline-btn" onclick="showPage('rewards')">View Rewards</button>
+                </div>
+            </div>
+
+            <div class="panel recent-panel">
+                <h3>📝 Recent Activities</h3>
+                <div id="recentActivities">
+                    <p class="empty">No activities yet. Start your green journey!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CATEGORIES PAGE -->
+        <section class="page" id="categories">
+            <div class="page-heading">
+                <h1>♻️ Eco Categories</h1>
+                <p>Choose an activity and make a positive impact.</p>
+            </div>
+            <div class="category-grid" id="categoryGrid"></div>
+            <div class="panel activity-panel" id="activityPanel" hidden>
+                <h2 id="activityCategory">Activity Submission</h2>
+
+                <form id="activityForm"
+                      action="backend/submit_activity.php"
+                      method="POST"
+                      enctype="multipart/form-data">
+
+                    <label for="activityTitle">Activity Title</label>
+                    <input
+                        type="text"
+                        id="activityTitle"
+                        name="activityTitle"
+                        required
+                        maxlength="150"
+                        placeholder="Example: Planted a tree">
+
+                    <label for="activityDescription">Description</label>
+                    <textarea
+                        id="activityDescription"
+                        name="activityDescription"
+                        required
+                        maxlength="2000"
+                        placeholder="Describe what you did..."></textarea>
+
+                    <label for="activityPhoto">Upload Activity Photo</label>
+                    <input
+                        type="file"
+                        id="activityPhoto"
+                        name="activityPhoto"
+                        accept="image/jpeg,image/png,image/webp"
+                        required>
+
+                    <img
+                        id="photoPreview"
+                        alt="Activity preview"
+                        hidden>
+
+                    <button class="primary-btn" type="submit">
+                        Submit My Activity (+20 Points)
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- REWARDS PAGE -->
+        <section class="page" id="rewards">
+            <div class="page-heading">
+                <h1>🎁 My Rewards</h1>
+                <p>Celebrate every step of your sustainability journey.</p>
+            </div>
+            <div class="reward-grid" id="rewardGrid"></div>
+        </section>
+
+        <!-- CHALLENGES PAGE -->
+        <section class="page" id="challenges">
+            <div class="page-heading">
+                <h1>🏆 Eco Challenges</h1>
+                <p>Complete all 10 levels and become an Eco Life Champion!</p>
+            </div>
+            <div class="challenge-progress" id="challengeProgress"></div>
+            <div class="challenge-list" id="challengeList"></div>
+            <div class="panel certificate" id="certificate" hidden>
+                <h2>🎓 Certified Eco Life Champion!</h2>
+                <p>Congratulations! You completed all 10 challenges.</p>
+                <button class="primary-btn" onclick="printCertificate()">Print / Download Certificate</button>
+            </div>
+        </section>
+
+        <!-- PROFILE PAGE -->
+        <section class="page" id="profile">
+            <div class="page-heading">
+                <h1>👤 My Profile</h1>
+                <p>Manage your personal details and eco progress.</p>
+            </div>
+
+            <div class="panel profile-panel">
+                <div class="avatar" id="avatar">S</div>
+                <h2 id="profileHeading">Student</h2>
+                <p class="muted">Eco Life Member 🌱</p>
+
+                <form id="profileForm">
+                    <label>Full Name</label>
+                    <input id="profileName" required minlength="2">
+
+                    <label>College Name</label>
+                    <input id="profileCollege" required>
+
+                    <label>Email Address</label>
+                    <input id="profileEmail" type="email" disabled>
+
+                    <label>Phone Number</label>
+                    <input id="profilePhone" type="tel" minlength="3" maxlength="32" required>
+
+                    <button class="primary-btn" type="submit">Save Changes</button>
+                </form>
+
+                <div class="profile-stats">
+                    <div><strong id="profilePoints">0</strong><small>Points</small></div>
+                    <div><strong id="profileStars">0</strong><small>Stars</small></div>
+                    <div><strong id="profileActivities">0</strong><small>Activities</small></div>
+                </div>
+
+                <button class="danger-btn" onclick="resetProgress()">Reset Progress</button>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
